@@ -17,6 +17,14 @@ CREATE TABLE IF NOT EXISTS  courses (
     langue VARCHAR(48) DEFAULT 'fr' CHECK(langue IN ('fr','ar','en')),
     niveau VARCHAR(48) DEFAULT 'debutant' CHECK (niveau IN ('debutant', 'intermediaire', 'avance')),
     heures int DEFAULT 0 CHECK (heures>0),
+    note decimal DEFAULT 0 CHECK (note BETWEEN 0 AND 5),
+    prix decimal(6,2) DEFAULT 0 CHECK (prix>0),
+    etat ENUM('brouillon','publié') DEFAULT 'brouillon' NOT NULL,
+    nombre_inscrits int DEFAULT 0 NOT NULL CHECK (nombre_inscrits>=0),
+    date_pub DATE,
     category_id int,
-    FOREIGN KEY (category_id) REFERENCES category(id)
+    FOREIGN KEY (category_id) REFERENCES category(id)  
+    ON DELETE  RESTRICT                      
+    ON UPDATE CASCADE                            
+
 );
