@@ -1,0 +1,33 @@
+
+USE skillnest;
+
+
+INSERT INTO courses (
+    titre,
+    description,
+    formateur,
+    prix,
+    date_pub,
+    category_id,
+    niveau,
+    heures,
+    etat
+)
+VALUES (
+    'HTML Fundamentals',
+    'Learn HTML from zero',
+    'Fatima Ezzahrae',
+    0.00,
+    NULL,
+    1,
+    'Débutant',
+    15,
+    'brouillon'
+);
+
+
+UPDATE courses
+SET
+    etat = 'publie',
+    date_pub = CURRENT_DATE
+WHERE titre = 'HTML Fundamentals';
