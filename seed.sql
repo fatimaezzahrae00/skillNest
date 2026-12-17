@@ -11,7 +11,7 @@ INSERT INTO category (nom) VALUES
 
 
 
-INSERT INTO courses (titre,description,formateur,prix,date_pub,category_id,niveau,heures,etat) 
+INSERT INTO courses (titre,description,formateur,prix,date_pub,category_id,niveau,heures,langue,etat) 
 VALUES
 
 ('HTML & CSS Basics', 'Learn HTML and CSS from zero', 'Sara Ali', 0.0, '2026-02-15',1, 'Débutant', 15, 'publie'),

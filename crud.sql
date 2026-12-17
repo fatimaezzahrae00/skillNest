@@ -31,3 +31,8 @@ SET
     etat = 'publie',
     date_pub = CURRENT_DATE
 WHERE titre = 'HTML Fundamentals';
+
+
+UPDATE courses
+SET nombre_inscrits = nombre_inscrits + 1
+WHERE id = 1;
