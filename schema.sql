@@ -1,5 +1,5 @@
 DROP DATABASE IF EXISTS skillnest ;
-CREATE DATABASE skillnest;
+CREATE DATABASE skillnest character set utf8mb4;
 USE skillnest;
 
 
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS  courses (
     langue VARCHAR(48) DEFAULT 'fr' CHECK(langue IN ('fr','ar','en')),
     niveau VARCHAR(48) DEFAULT 'Débutant' CHECK (niveau IN ('Débutant', 'Intermédiaire', 'avancé')),
     heures int DEFAULT 0 CHECK (heures>=0),
-    note decimal(2,1) DEFAULT 0 CHECK (note BETWEEN 0.0 AND 5.0),
+    note decimal(2,1) NULL CHECK (note BETWEEN 0.0 AND 5.0),
     prix decimal(6,2) DEFAULT 0 CHECK (prix>=0),
     etat ENUM('brouillon','publie') DEFAULT 'brouillon' NOT NULL,
     nombre_inscrits int DEFAULT 0 NOT NULL CHECK (nombre_inscrits>=0),
